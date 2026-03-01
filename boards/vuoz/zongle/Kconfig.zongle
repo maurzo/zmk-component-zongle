@@ -1,8 +1,0 @@
-# SPDX-License-Identifier: Apache-2.0
-
-config BOARD_ZONGLE
-    select SOC_NRF52833_QIAA
-    imply RETAINED_MEM
-    imply RETENTION
-    imply RETENTION_BOOT_MODE
-

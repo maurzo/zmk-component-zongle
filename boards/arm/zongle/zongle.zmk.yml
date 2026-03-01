@@ -1,0 +1,6 @@
+file_format: "1"
+id: zongle
+name: Zongle
+type: board
+url: https://github.com/vuoz/zmk-component-zongle
+features: []

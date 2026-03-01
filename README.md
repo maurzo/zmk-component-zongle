@@ -1,5 +1,5 @@
 ### Zongle ZMK Module
-This contains the zmk module defintions for Zongle, a super compact nrf52833 based dongle.
+This contains the zmk module definitions for Zongle, a super compact nrf52833 based dongle.
 
 
 ### Usage in your ZMK config
@@ -15,9 +15,12 @@ remotes:
 projects
 +    - name: zmk-component-zongle
 +      remote: vuoz 
-+      revision: main
++      revision: v0.3
 ...
 ```
+
+> **Note:** Match the `revision` to your ZMK version. Use `v0.3` for ZMK v0.3, or `main` for ZMK main.
+
 #### Configuring the dongle
 ```diff
 include:
@@ -44,5 +47,3 @@ Now by pressing the keys on the given positions simultaneously you can enter the
                 bindings = <&bootloader>;
             };
 ```
-
-

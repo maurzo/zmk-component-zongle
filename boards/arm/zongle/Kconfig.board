@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+
+config BOARD_ZONGLE
+    bool "Zongle nRF52833 USB Dongle"
+    depends on SOC_NRF52833_QIAA

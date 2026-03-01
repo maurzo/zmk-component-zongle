@@ -6,7 +6,6 @@
 /dts-v1/;
 
 #include <nordic/nrf52833_qiaa.dtsi>
-#include <common/nordic/nrf52833_uf2_boot_mode.dtsi>
 
 / {
 	model = "nRF52833 USB Dongle";
