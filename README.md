@@ -21,10 +21,10 @@ projects
 #### Configuring the dongle
 ```diff
 include:
-+   - board: zongle
++   - board: zongle//zmk
 +     shield: my_keeb_dongle
 
-+   - board: zongle
++   - board: zongle//zmk
 +     shield: settings_reset
 ...
 ```
@@ -44,5 +44,4 @@ Now by pressing the keys on the given positions simultaneously you can enter the
                 bindings = <&bootloader>;
             };
 ```
-
 
