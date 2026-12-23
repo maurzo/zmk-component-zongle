@@ -12,11 +12,11 @@ Add the following entries to your `config/west.yml`:
 ```diff
 ...
 remotes:
-+    - name: vuoz 
-+      url-base: https://github.com/vuoz
++    - name: maurzo
++      url-base: https://github.com/maurzo
 projects
 +    - name: zmk-component-zongle
-+      remote: vuoz 
++      remote: maurzo
 +      revision: v0.3-nrf52840
 ...
 ```
