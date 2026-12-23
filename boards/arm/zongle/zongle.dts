@@ -5,11 +5,12 @@
  */
 /dts-v1/;
 
-#include <nordic/nrf52833_qiaa.dtsi>
+/* The board uses the CKAA (WLCSP) package; same die and memory sizes as QIAA. */
+#include <nordic/nrf52840_qiaa.dtsi>
 
 / {
-	model = "nRF52833 USB Dongle";
-	compatible = "vuoz,dongle", "nordic,nrf52833-qiaa";
+	model = "Zongle nRF52840 USB Dongle";
+	compatible = "vuoz,dongle", "nordic,nrf52840-qiaa";
 
 	aliases {
 		led0 = &status_led;
@@ -25,10 +26,18 @@
 	leds {
 		compatible = "gpio-leds";
 		status_led: led_0 {
-			gpios = <&gpio0 25 GPIO_ACTIVE_HIGH>;
+			gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
 			label = "Status LED";
 		};
 	};
+};
+
+&gpiote {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
 };
 
 zephyr_udc0: &usbd {
@@ -45,25 +54,34 @@ zephyr_udc0: &usbd {
         #address-cells = <1>;
         #size-cells = <1>;
 
+        /*
+         * Same layout as the nice!nano, except that the application starts
+         * right after the MBR: the Zongle bootloader is flashed without a
+         * SoftDevice, so it jumps to 0x1000 instead of 0x26000.
+         */
+        mbr_partition: partition@0 {
+            reg = <0x00000000 0x00001000>;
+        };
+
         code_partition: partition@1000 {
-            reg = <0x00001000 0x0006b000>;
+            reg = <0x00001000 0x000eb000>;
         };
 
         /*
-         * The flash starting at 0x0006c000 and ending at
-         * 0x00073fff is reserved for use by the application.
+         * The flash starting at 0x000ec000 and ending at
+         * 0x000f3fff is reserved for use by the application.
          */
 
         /*
          * Storage partition will be used by FCB/LittleFS/NVS
          * if enabled.
          */
-        storage_partition: partition@6c000 {
-            reg = <0x0006c000 0x00008000>;
+        storage_partition: partition@ec000 {
+            reg = <0x000ec000 0x00008000>;
         };
 
-        boot_partition: partition@74000 {
-            reg = <0x00074000 0x0000c000>;
+        boot_partition: partition@f4000 {
+            reg = <0x000f4000 0x0000c000>;
         };
     };
 };

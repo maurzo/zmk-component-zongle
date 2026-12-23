@@ -1,5 +1,7 @@
 ### Zongle ZMK Module
-This contains the zmk module definitions for Zongle, a super compact nrf52833 based dongle.
+This contains the zmk module definitions for Zongle, a super compact nRF52840 based dongle.
+
+This branch is for the nRF52840 Zongle with ZMK v0.3.
 
 
 ### Usage in your ZMK config
@@ -15,11 +17,16 @@ remotes:
 projects
 +    - name: zmk-component-zongle
 +      remote: vuoz 
-+      revision: v0.3
++      revision: v0.3-nrf52840
 ...
 ```
 
-> **Note:** Match the `revision` to your ZMK version. Use `v0.3` for ZMK v0.3, or `main` for ZMK main.
+> **Note:** Match the `revision` to your dongle and ZMK version:
+>
+> | Dongle | ZMK v0.3 | ZMK main |
+> |---|---|---|
+> | nRF52840 | `v0.3-nrf52840` | `main` |
+> | nRF52833 | `v0.3-nrf52833` | `v0.4-nrf52833` |
 
 #### Configuring the dongle
 ```diff
@@ -31,6 +38,9 @@ include:
 +     shield: settings_reset
 ...
 ```
+#### Bootloader
+The firmware is linked to start at `0x1000`, so the bootloader must be flashed without a SoftDevice (the `_nosd.hex` image).
+
 #### Recommendation for flashing new firmware
 Add this combo ( change the key positions as you like ) to you keymap file to be 
 able to enter bootloader mode on the dongle without having to press the physical button.    
