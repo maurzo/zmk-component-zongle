@@ -1,9 +1,12 @@
 ### Zongle ZMK Module
 This contains the zmk module defintions for Zongle, a super compact nRF52840 based dongle.
 
-> **Have an older nRF52833 Zongle?** `main` only supports the nRF52840 version. Pin the module `revision` in your `config/west.yml` instead:
-> - ZMK `main`: `v0.4-nrf52833`
-> - ZMK `v0.3`: `v0.3`
+> **Note:** `main` is for the nRF52840 Zongle with ZMK main. Match the module `revision` to your dongle and ZMK version:
+>
+> | Dongle | ZMK v0.3 | ZMK main |
+> |---|---|---|
+> | nRF52840 | `v0.3-nrf52840` | `main` |
+> | nRF52833 | `v0.3-nrf52833` | `v0.4-nrf52833` |
 
 
 ### Usage in your ZMK config
